@@ -1,0 +1,18 @@
+services:
+  app:
+    build:
+      context: ./
+    ports:
+      - "9877:9877"
+    networks:
+      dummy-commons-network:
+        ipv4_address: 172.16.17.2
+
+networks:
+  dummy-commons-network:
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.16.17.0/30
+          gateway: 172.16.17.1
